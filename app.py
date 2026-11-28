@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 app = Flask(__name__)
 
@@ -6,4 +7,5 @@ def ola():
     return {"mensagem": "olá"}
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    porta = int(os.environ.get("PORT", 5000))  # usa a porta da nuvem, ou 5000 no seu PC
+    app.run(host="0.0.0.0", port=porta)
