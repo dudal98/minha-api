@@ -1,0 +1,20 @@
+services:
+  api:                    # container 1: sua API
+    build: .              # usa o seu Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://postgres:senha@db:5432/postgres
+    depends_on:
+      - db                # liga o banco primeiro
+
+  db:                     # container 2: o Postgres
+    image: postgres:16    # imagem pronta, baixada da internet
+    environment:
+      POSTGRES_PASSWORD: senha
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - dados:/var/lib/postgresql/data   # guarda os dados mesmo se o container for apagado
+
+volumes:
+  dados:
